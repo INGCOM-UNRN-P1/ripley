@@ -21,7 +21,7 @@ jobs:
 
       - run: |
           uv sync
-          uv pip install "git+https://github.com/INGCOM-UNRN-P1/daedalus.git@426b88036b939bf820b4031228bddac831a957cb" "git+https://github.com/INGCOM-UNRN-P1/gaff.git@8655e9d9094add28ff41d2260e0ea3b5b6c404d5" "git+https://github.com/INGCOM-UNRN-P1/nostromo.git@4db7196159682ab13762b8122f5423d3b681fb62" "git+https://github.com/INGCOM-UNRN-P1/kaneda.git@e22eb047d3912a244eac3053f59fb71762fe6330"
+          uv pip install "git+https://github.com/INGCOM-UNRN-P1/daedalus.git@c2c589bce318b0d6d5d6b324fecc20f3b0f2a8ec" "git+https://github.com/INGCOM-UNRN-P1/gaff.git@76834a12edfb0a6e26e7101cc6946462c8ab3f1b" "git+https://github.com/INGCOM-UNRN-P1/nostromo.git@033edd119afde3f0d17357d39fd70d5d163278c8" "git+https://github.com/INGCOM-UNRN-P1/kaneda.git@688620f7c7044e89dadef65ef30bf668faafd867"
       - run: uv run pytest -q
 
 
@@ -89,7 +89,7 @@ jobs:
         # tienen compilador (daedalus) ni sandbox (nostromo).
         run: |
           uv sync
-          uv pip install "git+https://github.com/INGCOM-UNRN-P1/daedalus.git@426b88036b939bf820b4031228bddac831a957cb" "git+https://github.com/INGCOM-UNRN-P1/gaff.git@8655e9d9094add28ff41d2260e0ea3b5b6c404d5" "git+https://github.com/INGCOM-UNRN-P1/nostromo.git@4db7196159682ab13762b8122f5423d3b681fb62" "git+https://github.com/INGCOM-UNRN-P1/kaneda.git@e22eb047d3912a244eac3053f59fb71762fe6330"
+          uv pip install "git+https://github.com/INGCOM-UNRN-P1/daedalus.git@c2c589bce318b0d6d5d6b324fecc20f3b0f2a8ec" "git+https://github.com/INGCOM-UNRN-P1/gaff.git@76834a12edfb0a6e26e7101cc6946462c8ab3f1b" "git+https://github.com/INGCOM-UNRN-P1/nostromo.git@033edd119afde3f0d17357d39fd70d5d163278c8" "git+https://github.com/INGCOM-UNRN-P1/kaneda.git@688620f7c7044e89dadef65ef30bf668faafd867"
 
       - name: Diagnóstico del entorno
         run: uv run ripley doctor
