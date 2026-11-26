@@ -229,3 +229,65 @@ for _clave, _info in list(SATELLITE_CATALOG.items()):
     _tool = _info.get("tool")
     if _tool and _tool not in SATELLITE_CATALOG:
         SATELLITE_CATALOG[_tool] = _info
+
+PYTHON_SATELLITE_CATALOG: Dict[str, Dict[str, Any]] = {
+    "compiler": {
+        "fase": "orquestado",
+        "tool": "daedalus-py",
+        "cli_cmd": "daedalus-py",
+        "cli_subcmd": "check",
+        "description": "Validación sintáctica y traducción pedagógica de trazas Python al español rioplatense.",
+    },
+    "antipatterns": {
+        "fase": "estatico",
+        "tool": "spunkmeyer-py",
+        "cli_cmd": "spunkmeyer-py",
+        "cli_subcmd": "detect",
+        "description": "Detección AST de antipatrones Python (mutables por defecto, except: pass, range(len)).",
+    },
+    "security": {
+        "fase": "estatico",
+        "tool": "kaneda-py",
+        "cli_cmd": "kaneda-py",
+        "cli_subcmd": "audit",
+        "description": "Auditoría AST de llamadas peligrosas en Python (eval, exec, __import__, os.system).",
+    },
+}
+
+JAVA_SATELLITE_CATALOG: Dict[str, Dict[str, Any]] = {
+    "compiler": {
+        "fase": "orquestado",
+        "tool": "daedalus-java",
+        "cli_cmd": "daedalus-java",
+        "cli_subcmd": "check",
+        "description": "Traducción pedagógica de diagnósticos de javac y excepciones JVM al español rioplatense.",
+    },
+    "antipatterns": {
+        "fase": "estatico",
+        "tool": "spunkmeyer-java",
+        "cli_cmd": "spunkmeyer-java",
+        "cli_subcmd": "detect",
+        "description": "Detección de antipatrones Java (String ==, equals sin hashCode, catch vacío).",
+    },
+    "tda_encapsulation": {
+        "fase": "estatico",
+        "tool": "motoko-java",
+        "cli_cmd": "motoko-java",
+        "cli_subcmd": "check",
+        "description": "Verificación de encapsulamiento en clases Java (campos públicos, exposición de colecciones).",
+    },
+}
+
+SATELLITE_CATALOG_BY_LANG: Dict[str, Dict[str, Dict[str, Any]]] = {
+    "c": SATELLITE_CATALOG,
+    "python": PYTHON_SATELLITE_CATALOG,
+    "java": JAVA_SATELLITE_CATALOG,
+}
+
+
+def get_satellite_catalog(lang: str = "c") -> Dict[str, Dict[str, Any]]:
+    """Devuelve el catálogo de satélites correspondiente al perfil de lenguaje (`c`, `python`, `java`)."""
+    clave = lang.strip().lower()
+    if clave not in SATELLITE_CATALOG_BY_LANG:
+        raise ValueError(f"Lenguaje sin catálogo configurado: {lang!r}. Disponibles: {', '.join(SATELLITE_CATALOG_BY_LANG)}.")
+    return SATELLITE_CATALOG_BY_LANG[clave]
