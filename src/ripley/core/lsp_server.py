@@ -19,7 +19,7 @@ def diagnostico_to_lsp(diag: Dict[str, Any]) -> Dict[str, Any]:
     
     # LSP DiagnosticSeverity: 1=Error, 2=Warning, 3=Information, 4=Hint
     severity = 1 if severidad_raw in ("error", "fatal", "bloqueante") else 2
-    code = str(diag.get("codigo") or diag.get("rule_code") or diag.get("rule_id", "0x0000h"))
+    code = str(diag.get("codigo") or diag.get("rule_code") or diag.get("rule_id", "0x0001h"))
     mensaje = str(diag.get("mensaje") or diag.get("message", ""))
     sugerencia = str(diag.get("sugerencia") or diag.get("suggestion", ""))
 

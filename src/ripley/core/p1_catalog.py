@@ -1,7 +1,7 @@
 """Catálogo de reglas P1 (0xXXXXh) de la cátedra."""
 
 from dataclasses import dataclass
-from typing import Dict
+from typing import Dict, Optional
 
 
 
@@ -22,13 +22,6 @@ class P1Rule:
 
 P1_RULES_CATALOG: Dict[str, P1Rule] = {
     # 0x00XXh: Sintaxis Básica y Nomenclatura
-    "0x0000h": P1Rule(
-        code="0x0000h",
-        category="Sintaxis y Nomenclatura",
-        title="La claridad y prolijidad son de máxima importancia",
-        description="Escribir código limpio, legible y auto-explicativo con estructura consistente.",
-        severity="ESTILO",
-    ),
     "0x0001h": P1Rule(
         code="0x0001h",
         category="Sintaxis y Nomenclatura",
@@ -105,13 +98,6 @@ P1_RULES_CATALOG: Dict[str, P1Rule] = {
         title="Las llaves deben ubicarse en líneas independientes según el estilo Allman",
         description="Ubicar las llaves de apertura y cierre en líneas separadas alineadas con la instrucción de control.",
         severity="ESTILO",
-    ),
-    "0x0037h": P1Rule(
-        code="0x0037h",
-        category="Sintaxis y Nomenclatura",
-        title="Evitá identificadores genéricos con sufijo numérico (numero1, num_1, etc.)",
-        description="Los identificadores genéricos seguidos de un número (como 'numero1', 'num_1', 'var1', 'dato1') denotan una elección pobre de nombres.",
-        severity="ADVERTENCIA",
     ),
 
     # 0x10XXh: Estructuras de Control y Lazos
@@ -364,20 +350,6 @@ P1_RULES_CATALOG: Dict[str, P1Rule] = {
         description="Firmar funciones con const void* cuando no se modifiquen los bytes leídos.",
         severity="ESTILO",
     ),
-    "0x0035h": P1Rule(
-        code="0x0035h",
-        category="Punteros y Memoria",
-        title="Diseñá los Tipos de Datos Abstractos utilizando punteros opacos",
-        description="Ocultar los detalles de implementación de structs en archivos .h mediante punteros incompletos.",
-        severity="ESTILO",
-    ),
-    "0x0036h": P1Rule(
-        code="0x0036h",
-        category="Punteros y Memoria",
-        title="Asigná NULL al puntero tras liberar un recurso opaco",
-        description="Asignar NULL al puntero en el cliente tras destruir un TDA para prevenir accesos inválidos.",
-        severity="ADVERTENCIA",
-    ),
 
     # 0x40XXh: Gestión de Archivos y Errores
     "0x4001h": P1Rule(
@@ -473,5 +445,13 @@ for _cod, (_dir, _sev, _tit) in REGLAS_CANONICAS_V2.items():
             severity=_sev,
         )
 
-__all__ = ["MAPA_RENUMERACION_V2", "P1Rule", "P1_RULES_CATALOG", "REGLAS_CANONICAS_V2"]
+def resolver_regla(codigo: str) -> Optional[P1Rule]:
+    """Busca una regla canónica V2 por código, resolviendo alias V1 solo si no existe como canónico."""
+    if codigo in P1_RULES_CATALOG:
+        return P1_RULES_CATALOG[codigo]
+    canonico = MAPA_RENUMERACION_V2.get(codigo)
+    return P1_RULES_CATALOG.get(canonico) if canonico else None
+
+
+__all__ = ["MAPA_RENUMERACION_V2", "P1Rule", "P1_RULES_CATALOG", "REGLAS_CANONICAS_V2", "resolver_regla"]
 

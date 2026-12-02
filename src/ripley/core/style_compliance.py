@@ -28,7 +28,7 @@ def auditar_conformidad_estilo(
     for h in hallazgos:
         archivo = Path(h.get("archivo", "fuente.c")).name
         loc = f"{h.get('linea', 1)}:{h.get('columna', 1)}"
-        codigo = h.get("codigo", "0x0000h")
+        codigo = h.get("codigo", "0x0001h")
         desc = f"{h.get('mensaje', '')} → {h.get('sugerencia', '')}"
         tabla.add_row(archivo, loc, codigo, desc)
 

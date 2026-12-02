@@ -20,6 +20,7 @@ def cmd_explain(
     """Explica una regla pedagógica de cátedra o busca por palabras clave en el catálogo canónico."""
     from rich.panel import Panel
     from rich.syntax import Syntax
+    from ripley.core.p1_catalog import resolver_regla
     from ripley.core.p1_rules import P1_RULES_CATALOG
 
     if rule_code.lower() == "all":
@@ -59,7 +60,7 @@ def cmd_explain(
     if not code_norm.endswith("h"):
         code_norm = f"{code_norm}h"
 
-    rule = P1_RULES_CATALOG.get(code_norm)
+    rule = resolver_regla(code_norm)
     if not rule:
         console.print(f"[bold red]Regla desconocida: '{rule_code}'[/bold red]")
         console.print("[dim]Utilizá 'ripley-check explain all' para listar todas las reglas disponibles o buscá por palabra clave.[/dim]")
