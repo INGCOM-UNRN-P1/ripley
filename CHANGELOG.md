@@ -4,6 +4,66 @@ Todos los cambios notables de este proyecto se documentan en este archivo.
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/);
 versiones según [SemVer](https://semver.org/lang/es/).
 
+## [2027-A.0] - 2026-12-02
+
+### Agregado
+
+- **catalogo**: agregar catálogos de satélites para Python y Java (`b5fdddb`)
+- **check**: --sarif en la misma corrida, --md con el veredicto del perfil y devolución colapsable (N-RIPLEY-16) (`e61f93e`)
+- **catalog**: sincronizar las 176 reglas canónicas v2.0 de gaff en P1_RULES_CATALOG (`c43106a`)
+- **json**: el archivo de cada hallazgo, relativo al directorio de trabajo (`cbcfa27`)
+- **incremental**: ripley-check diff-check informa solo lo que cambió desde una referencia de git (QoL #818) (`97c8820`)
+- **orquestacion**: perfil de satélites por tema de la actividad y hallazgos comunes en el JSON (`ed186de`)
+- **reglas**: ignorar reglas por actividad con [reglas] ignorar o .ripleyignore (QoL #808) (`73426bf`)
+- **pista**: activar el modo pista de los satélites desde ripley.toml (revisión 05 §3) (`f43d094`)
+
+### Cambiado
+
+- **catalog**: migra códigos V1 a V2 en P1_RULES_CATALOG (RIPLEY-D0302) (`aaee226`)
+- **evaluate**: la evaluación docente compila con daedalus, aislada en nostromo (N-RIPLEY-03) (`9ca4821`)
+- **evaluacion**: partir evaluate_student en revisión y archivos (288 → 89 líneas) (`ede4ced`)
+- **sanitizers**: ub_sentinel delega la traducción de ASan en tetsuo (N-ECO-12) (`e197754`)
+- **p1**: una función por regla en P1RuleChecker, con caracterización previa (N-ECO-16) (`6f29c5e`)
+
+### Corregido
+
+- **mensajes**: unificar términos con el apunte (lazo, tiempo límite, falla) (`78c53e9`)
+- **sarif**: rutas relativas a la raíz, enlace al apunte y errores de compilación (N-RIPLEY-15) (`f4f92e9`)
+- **analisis**: rutas relativas en cada hallazgo y 0x0002h sin falsos positivos en llamadas (`160e718`)
+- **diff-check**: escapar el mensaje de git en el aviso de que no hay repositorio (N-RIPLEY-13) (`c1d9ed9`)
+- **watch**: los casos del paquete se escriben como bytes; mypy en el CI (`f822a7a`)
+- **windows**: evaluación con .exe, rutas con / en el informe y hooks ajenos en cp1252 (N-ECO-10) (`f305923`)
+- **make**: en Windows el objetivo sin .exe no es un rebuild innecesario (N-ECO-10) (`0ab5d5f`)
+- **zipapp**: leer la salida del zipapp en UTF-8 también en Windows (N-ECO-10) (`5d6ef9b`)
+- **compiler**: compilar con el toolchain de Windows (MinGW) (N-ECO-10) (`7a00740`)
+- **diagnosticos**: reconocer las rutas de Windows en la salida de gcc (N-ECO-22) (`5d01346`)
+
+### Documentación
+
+- **readme**: actualizar información de contacto (`879f2ee`)
+- SARIF para Code Scanning, --sarif y devolución colapsable (Ola 25) (`873099f`)
+- **readme**: códigos de salida y salida JSON en la referencia generada (N-ECO-09) (`c413787`)
+
+### Mantenimiento
+
+- **deps**: actualizar pines de dependencias y workflow CI (`5fa0484`)
+- **workflows**: actualizar actions a versiones con Node.js 24 (`343cad1`)
+- **deps**: actualizar pin de yutani a 6e42d7ab (`7dcf42f`)
+- **deps**: actualizar URL de yutani a INGCOM-UNRN (`e74d5bd`)
+- **windows**: tope de 20 minutos para el job de Windows (`9a9c19d`)
+- **workflows**: actualizar setup-uv a v7 para soporte nativo de Node 24 (`c56935b`)
+- fijar commits de satelites en ci.yml para evitar conflicto de version de yutani (`79c8f04`)
+- **ruff**: reglas B (bugbear, sin B008) corregidas y exigidas en el CI (`c2999f8`)
+- **evaluacion**: la caracterización no falla en Windows al borrar el directorio temporal (`d513d8f`)
+- **evaluacion**: el informe completo se compara solo en el entorno donde se generó el golden (`933daeb`)
+- **evaluacion**: caracterización de evaluate_student antes de partirla (`9c3db9b`)
+- **imports**: quitar los imports sin usar y exigirlo en el CI (ruff F401, N-ECO-08) (`fda13c6`)
+- **deps**: sube yutani a cf49348 (problemas de YAML en español) y alinea fijaciones (`e879a12`)
+- **deps**: subir yutani a 31f79c9 y las herramientas de las que depende (`67027b1`)
+- **windows**: el job de Windows pasa a ser bloqueante (N-ECO-10) (`8a17fc5`)
+- instalar los satélites en el job de Windows (N-ECO-10) (`353e7af`)
+- **deps**: subir nostromo a 6469841 (N-NOSTROMO-01, N-ECO-10) (`466f6bd`)
+
 ## [Sin publicar]
 
 ### Agregado
